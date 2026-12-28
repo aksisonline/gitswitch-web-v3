@@ -51,6 +51,20 @@ export default function Footer() {
                 loading="lazy"
               />
             </a>
+            <a
+              href="https://www.opensourcealternatives.to"
+              target="_blank"
+              rel="noopener"
+              className="footer-badge footer-badge-wide"
+            >
+              <img
+                src="https://www.opensourcealternatives.to/badge-osa.svg"
+                alt="As seen on Open Source Alternatives"
+                width={378}
+                height={28}
+                loading="lazy"
+              />
+            </a>
             <BuyMeACoffeeButton />
           </div>
         </div>

@@ -1178,6 +1178,14 @@ kbd {
   height: 40px;
   width: auto;
 }
+/* 13.5:1 badge: at 40px tall it would not fit, so keep its natural ratio. */
+.footer-badge-wide,
+.footer-badge-wide img {
+  max-width: 100%;
+}
+.footer-badge-wide img {
+  height: auto;
+}
 .bmc-button-slot .bmc-btn {
   min-width: unset !important;
   height: 40px !important;
