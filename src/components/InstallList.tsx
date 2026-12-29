@@ -10,9 +10,15 @@ const METHODS = [
     note: 'PowerShell',
     cmd: 'irm https://get.gitswitch.dev/install.ps1 | iex',
   },
+  {
+    label: 'agent',
+    note: 'paste into Claude Code, Codex, etc.',
+    cmd: 'set up gitswitch for me: https://get.gitswitch.dev',
+    prompt: '>',
+  },
 ]
 
-function InstallRow({ label, note, cmd }: { label: string; note: string; cmd: string }) {
+function InstallRow({ label, note, cmd, prompt = '$' }: { label: string; note: string; cmd: string; prompt?: string }) {
   const [copied, setCopied] = useState(false)
   const isLink = cmd.startsWith('http')
 
@@ -36,7 +42,7 @@ function InstallRow({ label, note, cmd }: { label: string; note: string; cmd: st
           </a>
         ) : (
           <>
-            <span className="hi-prompt">$</span>
+            <span className="hi-prompt">{prompt}</span>
             <code className="hi-code">{cmd}</code>
             <button className={`hi-copy${copied ? ' copied' : ''}`} onClick={copy} aria-label="Copy">
               {copied ? '✓' : 'copy'}

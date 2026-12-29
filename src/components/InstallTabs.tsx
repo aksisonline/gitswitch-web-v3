@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 
-const TABS: Array<{ id: string; label: string; cmd: string }> = [
+const TABS: Array<{ id: string; label: string; cmd: string; prompt?: string }> = [
   { id: 'brew', label: 'macOS / Linux', cmd: 'brew install aksisonline/tap/gitswitch' },
   {
     id: 'curl',
@@ -13,12 +13,18 @@ const TABS: Array<{ id: string; label: string; cmd: string }> = [
     label: 'Windows',
     cmd: 'irm https://get.gitswitch.dev/install.ps1 | iex',
   },
+  {
+    id: 'agent',
+    label: 'Agent',
+    cmd: 'set up gitswitch for me: https://get.gitswitch.dev',
+    prompt: '>',
+  },
 ]
 
 export default function InstallTabs() {
   const [active, setActive] = useState(TABS[0].id)
   const [copied, setCopied] = useState(false)
-  const cmd = TABS.find((t) => t.id === active)!.cmd
+  const { cmd, prompt = '$' } = TABS.find((t) => t.id === active)!
 
   function copy() {
     navigator.clipboard.writeText(cmd).then(() => {
@@ -53,7 +59,7 @@ export default function InstallTabs() {
           </a>
         ) : (
           <>
-            <span className="hi-prompt">$</span>
+            <span className="hi-prompt">{prompt}</span>
             <code className="hi-code">{cmd}</code>
             <button
               className={`hi-copy${copied ? ' copied' : ''}`}
